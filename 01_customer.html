@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>The Market</title>
+   
+    <style>
+/* style.css - Apple Style */
+
+/* 1. Global Reset & Fonts */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f5f5f7; /* Apple's signature light grey */
+    color: #1d1d1f;
+    padding-top: 60px; /* Space for the sticky header */
+}
+
+/* 2. The "Glass" Navigation Bar */
+     nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
+    background-color: rgba(255, 255, 255, 0.8); /* Semi-transparent white */
+    backdrop-filter: blur(20px); /* The "Frosted Glass" effect */
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    z-index: 1000;
+   font-size: 30px;
+   text-align: left;
+   padding-left: 2%;
+   font-weight: 500;
+ 
+   
+}
+
+nav a {
+    text-decoration: none;
+    color: #0066cc; /* Apple blue */
+    font-size: 12px;
+    margin: 0 20px;
+    transition: opacity 0.2s;
+}
+
+nav a:hover {
+    text-decoration: underline;
+    opacity: 0.8;
+}
+
+/* 3. Page Title Area */
+.t1 {
+    text-align: center;
+    padding: 60px 20px 40px;
+}
+.t2 {
+    text-align: left;
+    padding: 60px 20px 40px;
+}
+
+h1 {
+    font-size: 48px;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    font-size: 24px;
+    color: #86868b;
+    font-weight: 400;
+}
+
+/* 4. The Product Grid */
+.container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 20px 60px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+/* 5. The "Apple Card" Look */
+.card {
+    background: white;
+    border-radius: 18px; /* Smooth heavy rounding */
+    overflow: hidden;
+    box-shadow: 2px 4px 12px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 20px;
+}
+
+.card:hover {
+    transform: scale(1.02); /* Slight zoom on hover */
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
+
+.image-container {
+    width: 100%;
+    height: 250px;
+    background-color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.card img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain; /* Keeps image sharp like a product shot */
+}
+
+.card-content {
+    padding: 0 30px;
+    text-align: center;
+}
+
+.card h3 {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.card p {
+    font-size: 15px;
+    color: #1d1d1f;
+    line-height: 1.4;
+    margin-bottom: 15px;
+}
+
+.price {
+    font-size: 17px;
+    color: #1d1d1f;
+    margin-top: auto;
+}
+
+.buy-link {
+    display: inline-block;
+    color: #0066cc;
+    font-size: 17px;
+    margin-top: 5px;
+    cursor: pointer;
+}
+
+.buy-link:after {
+    content: " ›";
+    font-size: 18px;
+}
+    </style>
+</head>
+<body>
+
+    <nav>
+       <p>The Market</p>
+    </nav>
+
+    <div class="t1">
+        <h1>Welcome to The Market.</h1>
+        <p class="subtitle">The best place to save and buy the products you love.</p>
+    </div>
+
+    <div class="t1">
+        <h1>Product Catalog</h1>
+        <hr>
+    </div>
+    <br>
+ 
+
+    <div class="container">
+        <div id="product-grid" class="grid">
+            </div>
+    </div>
+
+    <script>
+        // Your EC2 IP Address
+const API_URL = "http://market-alb-v2-1159253094.us-east-1.elb.amazonaws.com";
+
+
+        async function loadProducts() {
+            try {
+                const response = await fetch(`${API_URL}/products`);
+                if (!response.ok) throw new Error("Connection failed");
+                const products = await response.json();
+                
+                const container = document.getElementById('product-grid');
+                container.innerHTML = '';
+
+                products.forEach(item => {
+                    const card = document.createElement('div');
+                    card.className = 'card';
+                    card.innerHTML = `
+                        <div class="image-container">
+                            <img src="${item.s3_image_url}" alt="${item.name}">
+                        </div>
+                        <div class="card-content">
+                            <h3>${item.name}</h3>
+                            <p>${item.description}</p>
+                            <div class="price">From RM${item.price}</div>
+                      
+                        </div>
+                    `;
+                    container.appendChild(card);
+                });
+            } catch (err) {
+                console.error(err);
+                document.getElementById('product-grid').innerHTML = 
+                    `<p style="text-align:center; color:#86868b;">Unable to load store data.</p>`;
+            }
+        }
+        
+        window.onload = loadProducts;
+    </script>
+    <hr>
+
+    <div class="t1">
+        <h1>How to Buy our Products?</h1>
+        <p class="subtitle">Contact us 011-2221111 to check if the product in stock and come to our store to buy it <br><br> Our store: The Market, alan USJ 10/1, 47620 Subang Jaya, Selangor </p>
+    </div>
+</body>
+</html>

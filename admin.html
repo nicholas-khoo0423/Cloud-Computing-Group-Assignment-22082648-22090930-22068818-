@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - The Market</title>
+    <style>
+        /* =============================
+           Apple-Style CSS (Embedded)
+        ============================= */
+
+        /* 1. Global Reset & Typography */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            /* Apple's system font stack */
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f5f5f7; /* Signature light grey background */
+            color: #1d1d1f;
+            padding-top: 80px; /* Space for fixed header */
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        /* 2. Glass Navigation Bar (Consistent with Customer View) */
+     nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
+    background-color: rgba(255, 255, 255, 0.8); /* Semi-transparent white */
+    backdrop-filter: blur(20px); /* The "Frosted Glass" effect */
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    z-index: 1000;
+   font-size: 30px;
+   text-align: left;
+   padding-left: 2%;
+   font-weight: 500;
+ 
+   
+}
+
+        nav a {
+            text-decoration: none;
+            color: #0066cc; /* Apple blue for links */
+            font-size: 13px;
+            font-weight: 500;
+            margin: 0 20px;
+            transition: opacity 0.2s;
+        }
+
+        nav a.active {
+            color: #1d1d1f; /* Darker color for current page */
+            cursor: default;
+        }
+
+        nav a:not(.active):hover {
+            opacity: 0.7;
+            text-decoration: underline;
+        }
+
+        /* 3. Main Content Area */
+        .main-content {
+            width: 100%;
+            max-width: 500px; /* Keep the form focused and narrow */
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            font-weight: 700;
+            font-size: 34px;
+            margin-bottom: 30px;
+            letter-spacing: -0.02em;
+        }
+
+        /* 4. The White Form Card */
+        .form-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 24px; /* Heavy Apple-style rounding */
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); /* Soft, deep shadow */
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        /* 5. Form Inputs & Labels */
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            font-size: 14px;
+            color: #86868b; /* Subtle grey labels */
+        }
+
+        input[type="text"],
+        input[type="number"],
+        textarea {
+            width: 100%;
+            padding: 16px;
+            border: 1px solid #d2d2d7; /* Neutral border */
+            border-radius: 14px; /* Smooth rounding */
+            font-size: 17px;
+            background-color: #fafafa; /* Slightly off-white background */
+            transition: all 0.3s ease;
+            appearance: none; /* Removes default OS styling */
+        }
+
+        /* Focus State - The subtle blue glow */
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #0071e3;
+            background-color: white;
+            box-shadow: 0 0 0 4px rgba(0,113,227,0.15);
+        }
+
+        textarea {
+            resize: vertical;
+            height: 120px;
+        }
+
+        /* 6. Custom File Upload Styling */
+        /* Hide the ugly default browser input */
+        #imageInput {
+            display: none;
+        }
+
+        /* Create a custom label that looks like a dropzone */
+        .file-upload-label {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            border: 2px dashed #d2d2d7;
+            border-radius: 14px;
+            background-color: #fafafa;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .file-upload-label:hover {
+            background-color: #f0f8ff;
+            border-color: #0071e3;
+        }
+
+        .upload-icon {
+            font-size: 32px;
+            color: #0071e3;
+            margin-bottom: 10px;
+        }
+
+        .upload-text {
+            color: #0071e3;
+            font-weight: 600; font-size: 16px;
+        }
+        
+        #file-chosen-text {
+            margin-top: 10px;
+            font-size: 14px;
+            color: #86868b; font-weight: 500;
+        }
+
+
+        /* 7. Submit Button */
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background-color: #0071e3; /* Apple's call-to-action blue */
+            color: white;
+            border: none;
+            border-radius: 14px;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.1s ease, background-color 0.2s ease;
+        }
+
+        .submit-btn:hover {
+            background-color: #0077ed; /* Slightly brighter on hover */
+        }
+        
+        .submit-btn:active {
+             transform: scale(0.98); /* Subtle click effect */
+        }
+
+        .submit-btn:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+
+        /* 8. Status Messages */
+        #statusMessage {
+            margin-top: 25px;
+            text-align: center;
+            font-weight: 500;
+            padding: 15px;
+            border-radius: 12px;
+            display: none; /* Hidden by default */
+        }
+        .success { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb;}
+        .error { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb;}
+
+    </style>
+</head>
+<body>
+
+    <nav>
+        
+        
+        <p>The Market Admin Dashboard</p>
+      
+    </nav>
+      
+
+    <div class="main-content">
+        <br><br><br>
+        <h1>Add New Product</h1>
+
+        <div class="form-card">
+            <form id="uploadForm">
+                <div class="form-group">
+                    <label for="name">Product Name</label>
+                    <input type="text" id="name" name="name" placeholder="Product Name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="price">Price (RM)</label>
+                    <input type="number" id="price" name="price" placeholder="1299.99" step="0.01" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea id="description" name="description" placeholder="Write a short description..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                   <label>Product Image</label>
+                   <label for="imageInput" class="file-upload-label">
+                       <div class="upload-icon">📷</div>
+                       <span class="upload-text">Click to upload image</span>
+                       <span id="file-chosen-text">No file chosen</span>
+                   </label>
+                   <input type="file" id="imageInput" name="image" accept="image/*" required>
+                </div>
+
+                <button type="submit" class="submit-btn" id="submitBtn">Publish Product</button>
+            </form>
+
+            <div id="statusMessage"></div>
+        </div>
+    </div>
+
+
+    <script>
+        // ==============================
+        // CONFIGURATION
+        // ==============================
+        // Your Application Load Balancer URL
+const API_URL = "http://market-alb-v2-1159253094.us-east-1.elb.amazonaws.com";
+        // ==============================
+        // UI INTERACTION (File Input)
+        // ==============================
+        // This small script updates the text when a file is selected,
+        // because we hid the default ugly browser input.
+        const actualBtn = document.getElementById('imageInput');
+        const fileChosenSpan = document.getElementById('file-chosen-text');
+
+        actualBtn.addEventListener('change', function(){
+            if(this.files && this.files[0]) {
+                fileChosenSpan.textContent = "Selected: " + this.files[0].name;
+                fileChosenSpan.style.color = "#0071e3";
+            } else {
+                fileChosenSpan.textContent = "No file chosen";
+                 fileChosenSpan.style.color = "#86868b";
+            }
+        });
+
+        // ==============================
+        // UPLOAD LOGIC
+        // ==============================
+        const form = document.getElementById('uploadForm');
+        const statusDiv = document.getElementById('statusMessage');
+        const submitBtn = document.getElementById('submitBtn');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            // 1. UI Loading State
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Uploading to Cloud...";
+            statusDiv.style.display = 'none';
+            statusDiv.className = '';
+
+            // 2. Prepare Data
+            const formData = new FormData(form);
+
+            try {
+                // 3. Send to Load Balancer
+                console.log(`Attempting upload to: ${API_URL}/upload`);
+                const response = await fetch(`${API_URL}/upload`, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                // 4. Handle Response
+                if (response.ok) {
+                    const result = await response.json();
+                    showStatus("✅ Success! Product published to store.", "success");
+                    form.reset(); // Clear the form
+                    fileChosenSpan.textContent = "No file chosen"; // Reset file label text
+                } else {
+                    const errorData = await response.json();
+                    throw new Error(errorData.error || `Server Error: ${response.status}`);
+                }
+
+            } catch (err) {
+                console.error("Upload Error:", err);
+                let errorMsg = "❌ Upload Failed. ";
+                if (err.message.includes("Failed to fetch")) {
+                    errorMsg += "Could not connect to Load Balancer. Are servers running?";
+                } else {
+                    errorMsg += err.message;
+                }
+                showStatus(errorMsg, "error");
+            } finally {
+                // 5. Reset UI State
+                submitBtn.disabled = false;
+                submitBtn.textContent = "Publish Product";
+            }
+        });
+
+        function showStatus(message, type) {
+            statusDiv.textContent = message;
+            statusDiv.className = type; // Adds 'success' or 'error' class for styling
+            statusDiv.style.display = 'block';
+        }
+    </script>
+</body>
+</html>
