@@ -7,12 +7,12 @@ app = Flask(__name__)
 CORS(app)
 
 # ==========================================
-# ⚠️ UPDATE THIS SECTION
+# 
 # ==========================================
-S3_BUCKET = "market-storage-nick-new"  # <--- PASTE YOUR NEW BUCKET NAME HERE
-DB_HOST = "themarket-db.c2lwyc2q2l69.us-east-1.rds.amazonaws.com" # <--- PASTE NEW RDS ENDPOINT HERE
+S3_BUCKET = "market-storage-nick-new"  # Bucket Name
+DB_HOST = "themarket-db.c2lwyc2q2l69.us-east-1.rds.amazonaws.com" # RDS EndPoint
 DB_USER = "admin"
-DB_PASS = "Password123!" # <--- PASTE YOUR PASSWORD HERE
+DB_PASS = "Password123!" 
 DB_NAME = "themarket_db"
 S3_REGION = "us-east-1"
 
